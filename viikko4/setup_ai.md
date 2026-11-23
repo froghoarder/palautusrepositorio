@@ -1,0 +1,3 @@
+- toimi hyvin
+- koodi paljon paremmin luettavaa, testit lyhyempiä ja selkeampiä (aiemmin copypastea ensimmäisestä testistä)
+- ei muuttanut toiminnallisuutta

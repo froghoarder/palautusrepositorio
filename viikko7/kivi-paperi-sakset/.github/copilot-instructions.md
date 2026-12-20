@@ -19,6 +19,5 @@ All game variants inherit the shared round loop and move validation from `src/kp
 ## Project-specific conventions
 
 - Never reimplement or duplicate existing game logic. Before changing gameplay, find and reuse the existing implementation. Keep the shared round flow and move validation in `KPSPeli` and scoring in `Tuomari`; game modes and AI must not implement those rules again.
-- Use existing code as much as possible. Do not change the logic of the game
 - Source modules use flat imports from `src/` (for example, `from kps_peli import KPSPeli`). Run the CLI using the command above from the project root so those imports resolve.
 - Game identifiers and user-facing messages are in Finnish; preserve that language and the existing move values (`k`, `p`, `s`) when changing the CLI.

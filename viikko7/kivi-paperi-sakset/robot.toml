@@ -1,0 +1,3 @@
+paths = ["robot_tests"]
+python-path = ["robot_tests", "src"]
+output-dir = "results"

@@ -4,6 +4,7 @@ from tekoaly import Tekoaly
 
 class KPSTekoaly(KPSPeli):
     def __init__(self):
+        super().__init__()
         self._tekoaly = Tekoaly()
 
     def _pyyda_tokan_siirto(self, ekan_siirto):

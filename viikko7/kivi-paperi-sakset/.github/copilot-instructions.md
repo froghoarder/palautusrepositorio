@@ -6,13 +6,16 @@ This is a uv-managed Python project. The required Python version is declared in 
 
 - Sync the project environment: `uv sync`
 - Run the command-line game from the project root: `uv run python src/index.py`
+- Run the web interface from the project root: `uv run python src/web_server.py` (then open `http://127.0.0.1:8000`)
+- Run all tests: `PYTHONPATH=src uv run python -m unittest discover -s tests`
+- Run one test: `PYTHONPATH=src uv run python -m unittest tests.test_web_game.TestGameSession.test_invalid_moves_do_not_change_the_score`
 
 
 ## Architecture
 
-The application is a command-line rock-paper-scissors game. `src/index.py` handles the menu and delegates game selection to `src/peli_tehdas.py`. The factory selects one of three implementations: player versus player, basic AI, or improved AI.
+The application is a rock-paper-scissors game with a command-line interface and a browser interface. `src/index.py` handles the CLI menu; `src/web_server.py` serves the web UI in `web/` and exposes the game to it. Both interfaces delegate game selection to `src/peli_tehdas.py`, which selects player versus player, basic AI, or improved AI.
 
-All game variants inherit the shared round loop and move validation from `src/kps_peli.py`. That base class obtains the first player's move and defines hooks for obtaining and displaying the second player's move and recording the first player's move. The concrete game classes implement those hooks; the improved-AI variant records player moves in `src/tekoaly_parannettu.py`.
+All game variants inherit shared move validation and scoring flow from `src/kps_peli.py`. Its console loop supports the CLI, while `pelaa_kierros` lets the web server submit one round at a time through the same game classes. The concrete game classes implement hooks for obtaining and displaying the second player's move and recording the first player's move; the improved-AI variant records player moves in `src/tekoaly_parannettu.py`.
 
 `src/tuomari.py` owns round scoring and result display. The AI strategies are separate from the game modes: `src/tekoaly.py` supplies the basic strategy and `src/tekoaly_parannettu.py` supplies the memory-based strategy.
 

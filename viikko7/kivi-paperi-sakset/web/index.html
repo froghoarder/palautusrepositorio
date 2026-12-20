@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2ea">
+    <title>Kivi, paperi, sakset</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="page-header">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> KIERROS KERRALLAAN</p>
+        <h1>Kivi, paperi,<br><span>sakset.</span></h1>
+        <p class="intro">Vanha kunnon peli. Valitse vastustaja ja katso, miten käy.</p>
+      </header>
+
+      <section id="setup-panel" class="panel setup-panel" aria-labelledby="setup-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ALOITA PELI</p>
+            <h2 id="setup-title">Valitse pelimuoto</h2>
+          </div>
+          <span class="step-badge">01 <span>/ 02</span></span>
+        </div>
+
+        <div class="mode-grid" role="group" aria-label="Pelimuoto">
+          <button class="mode-card" type="button" data-mode="players" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">♟</span>
+            <span class="mode-copy">
+              <strong>Kasvotusten</strong>
+              <span>Kaksi pelaajaa samalla laitteella</span>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="mode-card" type="button" data-mode="computer" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">◉</span>
+            <span class="mode-copy">
+              <strong>Tietokonetta vastaan</strong>
+              <span>Ennalta määrätty siirtosarja</span>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="mode-card" type="button" data-mode="smart-computer" aria-pressed="false">
+            <span class="mode-icon" aria-hidden="true">✳</span>
+            <span class="mode-copy">
+              <strong>Muistavaa tekoälyä vastaan</strong>
+              <span>Oppii aiemmista siirroistasi</span>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <button id="start-button" class="primary-button" type="button" disabled>
+          Aloita peli <span aria-hidden="true">→</span>
+        </button>
+        <p id="setup-message" class="setup-message" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section id="game-panel" class="panel game-panel" aria-labelledby="game-title" hidden>
+        <div class="game-topline">
+          <div>
+            <p class="eyebrow">PELIMUOTO</p>
+            <h2 id="game-title">Peli</h2>
+          </div>
+          <button id="change-mode-button" class="text-button" type="button">Vaihda peliä</button>
+        </div>
+
+        <div class="scoreboard" aria-label="Pelitilanne">
+          <div class="score-side">
+            <span id="first-player-label" class="score-label">Sinä</span>
+            <strong id="first-score" class="score-value">0</strong>
+          </div>
+          <div class="score-divider" aria-hidden="true">
+            <span id="draw-score">0</span>
+            <small>TASAPELIT</small>
+          </div>
+          <div class="score-side score-side-right">
+            <span id="second-player-label" class="score-label">Tietokone</span>
+            <strong id="second-score" class="score-value">0</strong>
+          </div>
+        </div>
+
+        <div class="play-area">
+          <p id="turn-prompt" class="turn-prompt">Valitse siirtosi</p>
+          <div class="move-grid" role="group" aria-label="Valitse siirto">
+            <button class="move-button" type="button" data-move="k" aria-label="Kivi">
+              <span class="move-emoji" aria-hidden="true">✊</span>
+              <span>Kivi</span>
+            </button>
+            <button class="move-button" type="button" data-move="p" aria-label="Paperi">
+              <span class="move-emoji" aria-hidden="true">✋</span>
+              <span>Paperi</span>
+            </button>
+            <button class="move-button" type="button" data-move="s" aria-label="Sakset">
+              <span class="move-emoji" aria-hidden="true">✌️</span>
+              <span>Sakset</span>
+            </button>
+          </div>
+          <p id="round-result" class="round-result" aria-live="polite">
+            Valitse siirto aloittaaksesi.
+          </p>
+        </div>
+
+        <div class="history-panel">
+          <div class="history-heading">
+            <h3>Viimeisin kierros</h3>
+            <span id="round-count" class="round-count">0 kierrosta</span>
+          </div>
+          <p id="last-round" class="last-round">Peli alkaa, kun valitset siirron.</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>PELAA KIERROS KERRALLAAN</span>
+        <span class="footer-mark" aria-hidden="true">K · P · S</span>
+      </footer>
+    </main>
+  </body>
+</html>

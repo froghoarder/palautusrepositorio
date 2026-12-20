@@ -4,6 +4,7 @@ from tekoaly_parannettu import TekoalyParannettu
 
 class KPSParempiTekoaly(KPSPeli):
     def __init__(self):
+        super().__init__()
         self._tekoaly = TekoalyParannettu(10)
 
     def _pyyda_tokan_siirto(self, ekan_siirto):

@@ -150,6 +150,7 @@ async function playMove(move) {
 async function submitRound(move, opponentMove = undefined) {
   setMoveButtonsDisabled(true);
   turnPrompt.textContent = "Lasketaan kierrosta…";
+  let gameOver = false;
 
   const payload = { move };
   if (opponentMove !== undefined) payload.opponent_move = opponentMove;
@@ -175,7 +176,15 @@ async function submitRound(move, opponentMove = undefined) {
 
     roundResult.textContent = outcomeText;
     lastRound.textContent = `${firstName}: ${moveNames[move]} · ${secondName}: ${moveNames[result.opponent_move]}`;
-    if (selectedMode !== "players") turnPrompt.textContent = "Valitse seuraava siirtosi";
+    if (result.game_over) {
+      gameOver = true;
+      const winnerName = result.winner === "first" ? firstName : secondName;
+      roundResult.textContent = `Peli päättyi. ${winnerName} voitti pelin!`;
+      turnPrompt.textContent = "Peli on päättynyt";
+      setMoveButtonsDisabled(true);
+    } else if (selectedMode !== "players") {
+      turnPrompt.textContent = "Valitse seuraava siirtosi";
+    }
     return true;
   } catch (error) {
     roundResult.textContent = error.message;
@@ -184,7 +193,7 @@ async function submitRound(move, opponentMove = undefined) {
       : "Yritä siirtoa uudelleen";
     return false;
   } finally {
-    setMoveButtonsDisabled(false);
+    if (!gameOver) setMoveButtonsDisabled(false);
   }
 }
 

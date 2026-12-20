@@ -50,6 +50,8 @@ class GameSession:
             "opponent_move": opponent_move,
             "outcome": outcome,
             "score": score,
+            "game_over": self.peli.peli_paattynyt(),
+            "winner": self.peli.voittaja(),
         }
 
 
@@ -120,6 +122,8 @@ class KPSRequestHandler(SimpleHTTPRequestHandler):
                 "id": session_id,
                 "mode": mode,
                 "score": session.peli.pelitilanne(),
+                "game_over": False,
+                "winner": None,
             }
 
         match = re.fullmatch(r"/api/games/([A-Za-z0-9_-]+)/rounds", path)

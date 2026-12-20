@@ -41,3 +41,16 @@ class TestGameSession(unittest.TestCase):
             game.peli.pelitilanne(),
             {"ekan_pisteet": 0, "tokan_pisteet": 0, "tasapelit": 0},
         )
+
+    def test_game_ends_after_five_first_player_wins(self):
+        game = GameSession("players")
+
+        for _ in range(5):
+            result = game.pelaa_kierros("k", "s")
+
+        self.assertTrue(result["game_over"])
+        self.assertEqual(result["winner"], "first")
+        self.assertEqual(result["score"]["ekan_pisteet"], 5)
+
+        with self.assertRaises(ValueError):
+            game.pelaa_kierros("k", "s")

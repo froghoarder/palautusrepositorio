@@ -64,3 +64,61 @@ Computer opponent returns a valid move
     ${round_status}    ${round}=    Play Round    ${game}[id]    k
     Should Be Equal As Integers    ${round_status}    200
     Should Be True    "${round}[opponent_move]" in ("k", "p", "s")
+
+First player ends game after three wins and two win lead
+    ${status}    ${game}=    Create Game    players
+    Should Be Equal As Integers    ${status}    201
+
+    FOR    ${index}    IN RANGE    3
+        ${round_status}    ${round}=    Play Round    ${game}[id]    k    s
+        Should Be Equal As Integers    ${round_status}    200
+    END
+
+    Should Be True    ${round}[game_over]
+    Should Be Equal    ${round}[winner]    first
+    Should Be Equal As Integers    ${round}[score][ekan_pisteet]    3
+    Should Be Equal As Integers    ${round}[score][tokan_pisteet]    0
+
+Three to two does not end the game
+    ${status}    ${game}=    Create Game    players
+    Should Be Equal As Integers    ${status}    201
+
+    FOR    ${index}    IN RANGE    2
+        ${round_status}    ${round}=    Play Round    ${game}[id]    k    s
+    END
+    FOR    ${index}    IN RANGE    2
+        ${round_status}    ${round}=    Play Round    ${game}[id]    k    p
+    END
+    ${round_status}    ${round}=    Play Round    ${game}[id]    k    s
+
+    Should Be Equal As Integers    ${round_status}    200
+    Should Be Equal As Strings    ${round}[game_over]    False
+    Should Be Equal    ${round}[winner]    ${NONE}
+    Should Be Equal As Integers    ${round}[score][ekan_pisteet]    3
+    Should Be Equal As Integers    ${round}[score][tokan_pisteet]    2
+
+Second player ends game after three wins and two win lead
+    ${status}    ${game}=    Create Game    players
+    Should Be Equal As Integers    ${status}    201
+
+    FOR    ${index}    IN RANGE    3
+        ${round_status}    ${round}=    Play Round    ${game}[id]    k    p
+        Should Be Equal As Integers    ${round_status}    200
+    END
+
+    Should Be True    ${round}[game_over]
+    Should Be Equal    ${round}[winner]    second
+    Should Be Equal As Integers    ${round}[score][ekan_pisteet]    0
+    Should Be Equal As Integers    ${round}[score][tokan_pisteet]    3
+
+No round is accepted after the game has ended
+    ${status}    ${game}=    Create Game    players
+    Should Be Equal As Integers    ${status}    201
+
+    FOR    ${index}    IN RANGE    3
+        ${round_status}    ${round}=    Play Round    ${game}[id]    k    s
+    END
+
+    ${round_status}    ${error}=    Play Round    ${game}[id]    k    s
+    Should Be Equal As Integers    ${round_status}    400
+    Should Contain    ${error}[error]    Peli on jo päättynyt

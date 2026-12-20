@@ -1,0 +1,7 @@
+- päätyi toimivaan ratkaisuun, testasin peliä ja tarkastelin koodia
+- alustava toimiva version syntyi ilman ohjausta, yksityiskohdissa joutui ohjaamaan enemmän
+- testit olivat järkevät
+- koodi on aika hyvin ymmärrettävää
+- muutoksen itse tekeminen oli suht helppoa mutta piti tutustua koodiin tarkemmin
+- agentti noudatti prompt-ohjeita, seurasin mitä se teki katselmoidessa
+- katselmoinnin löydöt olivat aiheellisia, esim. ohjetekstissä oleva virhe, testien puutteellisuutta

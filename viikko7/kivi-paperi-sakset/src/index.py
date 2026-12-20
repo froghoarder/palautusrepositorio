@@ -17,7 +17,8 @@ def main():
             break
 
         print(
-            "Peli loppuu, kun jompikumpi pelaaja saavuttaa viisi voittoa "
+            "Peli loppuu, kun jompikumpi pelaaja saavuttaa kolme voittoa "
+            "ja on vähintään kahden voiton johdossa "
             "tai pelaaja antaa virheellisen siirron"
         )
         peli.pelaa()

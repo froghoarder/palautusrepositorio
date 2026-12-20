@@ -10,6 +10,12 @@ const moveNames = {
   s: "Sakset",
 };
 
+const moveEmojis = {
+  k: "✊",
+  p: "✋",
+  s: "✌️",
+};
+
 const setupPanel = document.querySelector("#setup-panel");
 const gamePanel = document.querySelector("#game-panel");
 const startButton = document.querySelector("#start-button");
@@ -24,6 +30,15 @@ const turnPrompt = document.querySelector("#turn-prompt");
 const roundResult = document.querySelector("#round-result");
 const roundCount = document.querySelector("#round-count");
 const lastRound = document.querySelector("#last-round");
+const battleStage = document.querySelector("#battle-stage");
+const battleFirstName = document.querySelector("#battle-first-name");
+const battleSecondName = document.querySelector("#battle-second-name");
+const battleFirstEmoji = document.querySelector("#battle-first-emoji");
+const battleSecondEmoji = document.querySelector("#battle-second-emoji");
+const battleFirstChoice = document.querySelector("#battle-first-choice");
+const battleSecondChoice = document.querySelector("#battle-second-choice");
+const moveGrid = document.querySelector(".move-grid");
+const passDevicePanel = document.querySelector("#pass-device-panel");
 const modeButtons = [...document.querySelectorAll(".mode-card")];
 const moveButtons = [...document.querySelectorAll(".move-button")];
 
@@ -45,6 +60,12 @@ modeButtons.forEach((button) => {
 
 startButton.addEventListener("click", startGame);
 document.querySelector("#change-mode-button").addEventListener("click", returnToSetup);
+document.querySelector("#player-two-ready-button").addEventListener("click", () => {
+  passDevicePanel.hidden = true;
+  moveGrid.hidden = false;
+  turnPrompt.textContent = "Pelaaja 2, valitse siirtosi";
+  moveButtons[0].focus();
+});
 
 moveButtons.forEach((button) => {
   button.addEventListener("click", () => playMove(button.dataset.move));
@@ -77,6 +98,10 @@ async function startGame() {
     gameId = game.id;
     pendingFirstMove = null;
     roundsPlayed = 0;
+    battleStage.hidden = true;
+    battleStage.classList.remove("is-revealing");
+    moveGrid.hidden = false;
+    passDevicePanel.hidden = true;
     gameTitle.textContent = modeNames[selectedMode];
     firstPlayerLabel.textContent = selectedMode === "players" ? "Pelaaja 1" : "Sinä";
     secondPlayerLabel.textContent = selectedMode === "players" ? "Pelaaja 2" : "Tietokone";
@@ -102,8 +127,11 @@ async function playMove(move) {
   if (selectedMode === "players") {
     if (pendingFirstMove === null) {
       pendingFirstMove = move;
-      turnPrompt.textContent = "Pelaaja 1:n valinta lukittu — anna laite pelaajalle 2.";
-      roundResult.textContent = "Pelaaja 2, valitse siirtosi.";
+      moveGrid.hidden = true;
+      passDevicePanel.hidden = false;
+      turnPrompt.textContent = "Pelaaja 1:n valinta on lukittu.";
+      roundResult.textContent = "Siirto paljastetaan vasta, kun molemmat ovat valinneet.";
+      document.querySelector("#player-two-ready-button").focus();
       return;
     }
 
@@ -128,6 +156,9 @@ async function submitRound(move, opponentMove = undefined) {
 
   try {
     const result = await request(`/api/games/${gameId}/rounds`, "POST", payload);
+    showBattle(move, result.opponent_move);
+    await delay(1250);
+
     roundsPlayed += 1;
     renderScore(result.score);
     roundCount.textContent = `${roundsPlayed} ${roundsPlayed === 1 ? "kierros" : "kierrosta"}`;
@@ -136,7 +167,9 @@ async function submitRound(move, opponentMove = undefined) {
     const secondName = selectedMode === "players" ? "Pelaaja 2" : "Tietokone";
     const outcomeText = {
       draw: "Tasapeli.",
-      first: `${firstName} voitti kierroksen.`,
+      first: selectedMode === "players"
+        ? `${firstName} voitti kierroksen.`
+        : "Sinä voitit kierroksen.",
       second: `${secondName} voitti kierroksen.`,
     }[result.outcome];
 
@@ -161,6 +194,25 @@ function renderScore(score) {
   drawScore.textContent = score.tasapelit;
 }
 
+function showBattle(firstMove, secondMove) {
+  const firstName = selectedMode === "players" ? "Pelaaja 1" : "Sinä";
+  const secondName = selectedMode === "players" ? "Pelaaja 2" : "Tietokone";
+
+  battleFirstName.textContent = firstName;
+  battleSecondName.textContent = secondName;
+  battleFirstEmoji.textContent = moveEmojis[firstMove];
+  battleSecondEmoji.textContent = moveEmojis[secondMove];
+  battleFirstChoice.textContent = moveNames[firstMove];
+  battleSecondChoice.textContent = moveNames[secondMove];
+  battleStage.hidden = false;
+  battleStage.classList.remove("is-revealing");
+  requestAnimationFrame(() => battleStage.classList.add("is-revealing"));
+}
+
+function delay(milliseconds) {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
+}
+
 function setMoveButtonsDisabled(disabled) {
   moveButtons.forEach((button) => {
     button.disabled = disabled;
@@ -173,6 +225,9 @@ async function returnToSetup() {
   pendingFirstMove = null;
   gamePanel.hidden = true;
   setupPanel.hidden = false;
+  battleStage.hidden = true;
+  moveGrid.hidden = false;
+  passDevicePanel.hidden = true;
   setupMessage.hidden = true;
   if (oldGameId) {
     try {

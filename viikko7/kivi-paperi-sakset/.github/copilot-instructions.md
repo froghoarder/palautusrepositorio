@@ -22,5 +22,6 @@ All game variants inherit shared move validation and scoring flow from `src/kps_
 ## Project-specific conventions
 
 - Never reimplement or duplicate existing game logic. Before changing gameplay, find and reuse the existing implementation. Keep the shared round flow and move validation in `KPSPeli` and scoring in `Tuomari`; game modes and AI must not implement those rules again.
+- In the web UI, show both moves in the battle display before updating the displayed score. In local two-player mode, keep player one's move hidden until player two has chosen.
 - Source modules use flat imports from `src/` (for example, `from kps_peli import KPSPeli`). Run the CLI using the command above from the project root so those imports resolve.
 - Game identifiers and user-facing messages are in Finnish; preserve that language and the existing move values (`k`, `p`, `s`) when changing the CLI.

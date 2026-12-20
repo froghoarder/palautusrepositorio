@@ -82,8 +82,32 @@
           </div>
         </div>
 
+        <div id="battle-stage" class="battle-stage" aria-label="Kierroksen valinnat" aria-live="polite" hidden>
+          <div class="battle-side">
+            <span id="battle-first-name" class="battle-name">Sinä</span>
+            <div class="battle-move-card">
+              <span id="battle-first-emoji" class="battle-emoji" aria-hidden="true"></span>
+              <span id="battle-first-choice" class="battle-choice"></span>
+            </div>
+          </div>
+          <div class="battle-center" aria-hidden="true">VS</div>
+          <div class="battle-side battle-side-right">
+            <span id="battle-second-name" class="battle-name">Tietokone</span>
+            <div class="battle-move-card">
+              <span id="battle-second-emoji" class="battle-emoji" aria-hidden="true"></span>
+              <span id="battle-second-choice" class="battle-choice"></span>
+            </div>
+          </div>
+        </div>
+
         <div class="play-area">
           <p id="turn-prompt" class="turn-prompt">Valitse siirtosi</p>
+          <div id="pass-device-panel" class="pass-device-panel" hidden>
+            <p>Ensimmäisen pelaajan siirto on lukittu eikä sitä näytetä vielä.</p>
+            <button id="player-two-ready-button" class="pass-device-button" type="button">
+              Pelaaja 2, jatka <span aria-hidden="true">→</span>
+            </button>
+          </div>
           <div class="move-grid" role="group" aria-label="Valitse siirto">
             <button class="move-button" type="button" data-move="k" aria-label="Kivi">
               <span class="move-emoji" aria-hidden="true">✊</span>
